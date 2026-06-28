@@ -1,0 +1,69 @@
+version: "3.8"
+
+services:
+  # Neo4j Graph Database
+  neo4j:
+    image: neo4j:5.20.0
+    container_name: industrialbrain-neo4j
+    restart: unless-stopped
+    ports:
+      - "7474:7474" # HTTP Browser
+      - "7687:7687" # Bolt Protocol
+    environment:
+      NEO4J_AUTH: neo4j/industrialbrain123
+      NEO4J_apoc_export_file_enabled: "true"
+      NEO4J_apoc_import_file_enabled: "true"
+      NEO4J_apoc_import_file_use__neo4j__config: "true"
+      NEO4JLABS_PLUGINS: '["apoc"]'
+      NEO4J_dbms_security_procedures_unrestricted: apoc.*
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    networks:
+      - ib_network
+
+  # Backend FastAPI
+  backend:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: industrialbrain-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - DATABASE_URL=sqlite:///./data/industrialbrain.db
+      - API_HOST=0.0.0.0
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - neo4j
+    networks:
+      - ib_network
+
+  # Frontend Streamlit
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: industrialbrain-frontend
+    restart: unless-stopped
+    ports:
+      - "8501:8501"
+    environment:
+      - API_BASE_URL=http://backend:8000
+    depends_on:
+      - backend
+    networks:
+      - ib_network
+
+networks:
+  ib_network:
+    driver: bridge
+
+volumes:
+  neo4j_data:
+  neo4j_logs:

@@ -1,0 +1,34 @@
+2026-06-27 22:29:25 | INFO | backend.utils.logger:setup_logging:43 — Logging initialised → data\logs\app.log
+2026-06-27 22:29:25 | INFO | backend.main:lifespan:39 — 🚀 IndustrialBrain AI starting up …
+2026-06-27 22:29:25 | INFO | backend.main:lifespan:47 — ✅ SQLite database initialised
+2026-06-27 22:44:49 | WARNING | backend.agents.maintenance_agent:_init_gemini:104 — Gemini not available for maintenance agent: No module named 'google.generativeai'
+2026-06-27 22:44:51 | WARNING | backend.agents.compliance_agent:_init_gemini:155 — Gemini not available for compliance agent: No module named 'google.generativeai'
+2026-06-27 23:13:22 | INFO | backend.api.routes.documents:upload_document:93 — Document uploaded: UNIT I Note.pdf (1.3 MB) → cf6e823c-fe1f-4f43-9717-3335db2e8b69
+2026-06-27 23:13:22 | INFO | backend.core.document_processor:process:68 — Processing document: cf6e823c-fe1f-4f43-9717-3335db2e8b69.pdf (pdf)
+2026-06-27 23:13:22 | ERROR | backend.core.document_processor:process:84 — Failed to process cf6e823c-fe1f-4f43-9717-3335db2e8b69.pdf: No module named 'fitz'
+2026-06-27 23:13:22 | ERROR | backend.api.routes.documents:_process_document_pipeline:234 — Document parsing failed: No module named 'fitz'
+2026-06-27 23:13:54 | ERROR | backend.main:global_exception_handler:92 — Unhandled exception: No module named 'faiss'
+2026-06-27 23:14:40 | INFO | backend.agents.maintenance_agent:analyze:116 — Maintenance analysis for: ALL_EQUIPMENT
+2026-06-27 23:16:31 | ERROR | backend.main:global_exception_handler:92 — Unhandled exception: No module named 'faiss'
+2026-06-28 00:37:35 | INFO | backend.utils.logger:setup_logging:43 — Logging initialised → data\logs\app.log
+2026-06-28 00:37:35 | INFO | backend.main:lifespan:39 — 🚀 IndustrialBrain AI starting up …
+2026-06-28 00:37:35 | INFO | backend.main:lifespan:47 — ✅ SQLite database initialised
+2026-06-28 00:48:34 | INFO | backend.api.routes.documents:upload_document:93 — Document uploaded: UNIT I Note.pdf (1.3 MB) → 21723815-3b0f-4651-8204-57749516f8a4
+2026-06-28 00:48:34 | INFO | backend.core.document_processor:process:68 — Processing document: 21723815-3b0f-4651-8204-57749516f8a4.pdf (pdf)
+2026-06-28 00:48:35 | INFO | backend.api.routes.documents:_process_document_pipeline:244 — Document 21723815-3b0f-4651-8204-57749516f8a4: 50 chunks created
+2026-06-28 00:48:36 | INFO | backend.core.embeddings:model:34 — Loading embedding model: all-MiniLM-L6-v2
+2026-06-28 00:49:02 | INFO | backend.core.embeddings:model:34 — Loading embedding model: all-MiniLM-L6-v2
+2026-06-28 00:49:22 | INFO | backend.core.embeddings:model:38 — Model loaded — embedding dim: 384
+2026-06-28 00:49:22 | INFO | backend.core.vector_store:_init_index:98 — FAISS index initialised (dim=384)
+2026-06-28 00:49:22 | INFO | backend.core.vector_store:get_vector_store:312 — Vector store initialised: faiss
+2026-06-28 00:49:22 | INFO | backend.core.embeddings:embed_batch:79 — Embedding 50 texts (batch_size=64)
+2026-06-28 00:49:22 | INFO | backend.core.embeddings:model:38 — Model loaded — embedding dim: 384
+2026-06-28 00:49:22 | INFO | backend.core.vector_store:_init_index:98 — FAISS index initialised (dim=384)
+2026-06-28 00:49:22 | INFO | backend.core.vector_store:get_vector_store:312 — Vector store initialised: faiss
+2026-06-28 00:49:22 | WARNING | backend.agents.rag_agent:_init_llm:76 — Gemini not available for RAG: No module named 'google.generativeai'
+2026-06-28 00:49:31 | INFO | backend.core.vector_store:add_chunks:136 — Added 50 chunks to FAISS (total: 50)
+2026-06-28 00:49:31 | INFO | backend.knowledge_graph.relationship_builder:build_from_document:40 — Building knowledge graph for: UNIT I Note.pdf
+2026-06-28 00:49:32 | INFO | backend.knowledge_graph.relationship_builder:build_from_document:44 — Extracted: 0 equipment, 0 failures, 0 maintenance events
+2026-06-28 00:49:32 | WARNING | backend.knowledge_graph.relationship_builder:build_from_document:51 — Neo4j unavailable — skipping graph population
+2026-06-28 00:49:32 | INFO | backend.api.routes.documents:_process_document_pipeline:336 — Document 21723815-3b0f-4651-8204-57749516f8a4 processing complete: 50 chunks, 0 entities
+2026-06-28 00:50:03 | INFO | backend.main:lifespan:52 — 🛑 IndustrialBrain AI shutting down …
